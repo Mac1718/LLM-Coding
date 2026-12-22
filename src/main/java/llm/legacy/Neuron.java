@@ -1,4 +1,6 @@
-public class ActivationFnNeuron {
+package llm.legacy;
+
+public class Neuron {
 
     public static double calculate(
             double[] inputs,
@@ -11,16 +13,14 @@ public class ActivationFnNeuron {
             sum += inputs[i] * weights[i];
         }
 
-        return sum + bias;
-    }
+        sum += bias;
 
-    public static double relu(double x) {
-        return Math.max(0, x);
+        return sum;
     }
 
     public static void main(String[] args) {
 
-        double[] inputs = {2, 3, -5};
+        double[] inputs = {2, 3, 5};
 
         double[] weights = {
                 0.5,
@@ -30,11 +30,9 @@ public class ActivationFnNeuron {
 
         double bias = 0;
 
-        double z = calculate(inputs, weights, bias);
+        double output =
+                calculate(inputs, weights, bias);
 
-        double output = relu(z);
-
-        System.out.println("Before activation: " + z);
-        System.out.println("After ReLU: " + output);
+        System.out.println("Output = " + output);
     }
 }

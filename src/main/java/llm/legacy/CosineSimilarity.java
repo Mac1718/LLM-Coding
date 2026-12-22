@@ -1,3 +1,5 @@
+package llm.legacy;
+
 public class CosineSimilarity {
 
     public static double cosineSimilarity(double[] a, double[] b) {
@@ -33,3 +35,4 @@ public class CosineSimilarity {
         System.out.println(similarity);
     }
 }
+

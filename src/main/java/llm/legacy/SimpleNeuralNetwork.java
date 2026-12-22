@@ -1,3 +1,5 @@
+package llm.legacy;
+
 public class SimpleNeuralNetwork {
 
     public static double relu(double x) {
