@@ -2,37 +2,29 @@ package llm.legacy;
 
 public class Neuron {
 
-    public static double calculate(
-            double[] inputs,
-            double[] weights,
-            double bias) {
+  public static double calculate(double[] inputs, double[] weights, double bias) {
 
-        double sum = 0;
+    double sum = 0;
 
-        for (int i = 0; i < inputs.length; i++) {
-            sum += inputs[i] * weights[i];
-        }
-
-        sum += bias;
-
-        return sum;
+    for (int i = 0; i < inputs.length; i++) {
+      sum += inputs[i] * weights[i];
     }
 
-    public static void main(String[] args) {
+    sum += bias;
 
-        double[] inputs = {2, 3, 5};
+    return sum;
+  }
 
-        double[] weights = {
-                0.5,
-                0.2,
-                0.8
-        };
+  public static void main(String[] args) {
 
-        double bias = 0;
+    double[] inputs = {2, 3, 5};
 
-        double output =
-                calculate(inputs, weights, bias);
+    double[] weights = {0.5, 0.2, 0.8};
 
-        System.out.println("Output = " + output);
-    }
+    double bias = 0;
+
+    double output = calculate(inputs, weights, bias);
+
+    System.out.println("Output = " + output);
+  }
 }

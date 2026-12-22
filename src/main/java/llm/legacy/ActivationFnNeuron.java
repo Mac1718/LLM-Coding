@@ -2,42 +2,34 @@ package llm.legacy;
 
 public class ActivationFnNeuron {
 
-    public static double calculate(
-            double[] inputs,
-            double[] weights,
-            double bias) {
+  public static double calculate(double[] inputs, double[] weights, double bias) {
 
-        double sum = 0;
+    double sum = 0;
 
-        for (int i = 0; i < inputs.length; i++) {
-            sum += inputs[i] * weights[i];
-        }
-
-        return sum + bias;
+    for (int i = 0; i < inputs.length; i++) {
+      sum += inputs[i] * weights[i];
     }
 
-    public static double relu(double x) {
-        return Math.max(0, x);
-    }
+    return sum + bias;
+  }
 
-    public static void main(String[] args) {
+  public static double relu(double x) {
+    return Math.max(0, x);
+  }
 
-        double[] inputs = {2, 3, -5};
+  public static void main(String[] args) {
 
-        double[] weights = {
-                0.5,
-                0.2,
-                0.8
-        };
+    double[] inputs = {2, 3, -5};
 
-        double bias = 0;
+    double[] weights = {0.5, 0.2, 0.8};
 
-        double z = calculate(inputs, weights, bias);
+    double bias = 0;
 
-        double output = relu(z);
+    double z = calculate(inputs, weights, bias);
 
-        System.out.println("Before activation: " + z);
-        System.out.println("After ReLU: " + output);
-    }
+    double output = relu(z);
+
+    System.out.println("Before activation: " + z);
+    System.out.println("After ReLU: " + output);
+  }
 }
-

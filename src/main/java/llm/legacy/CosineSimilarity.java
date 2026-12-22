@@ -2,37 +2,35 @@ package llm.legacy;
 
 public class CosineSimilarity {
 
-    public static double cosineSimilarity(double[] a, double[] b) {
+  public static double cosineSimilarity(double[] a, double[] b) {
 
-        double dotProduct = 0;
-        double magnitudeA = 0;
-        double magnitudeB = 0;
+    double dotProduct = 0;
+    double magnitudeA = 0;
+    double magnitudeB = 0;
 
-        for (int i = 0; i < a.length; i++) {
+    for (int i = 0; i < a.length; i++) {
 
-            dotProduct += a[i] * b[i];
+      dotProduct += a[i] * b[i];
 
-            magnitudeA += a[i] * a[i];
+      magnitudeA += a[i] * a[i];
 
-            magnitudeB += b[i] * b[i];
-        }
-
-        magnitudeA = Math.sqrt(magnitudeA);
-        magnitudeB = Math.sqrt(magnitudeB);
-
-        return dotProduct / (magnitudeA * magnitudeB);
+      magnitudeB += b[i] * b[i];
     }
 
-    public static void main(String[] args) {
+    magnitudeA = Math.sqrt(magnitudeA);
+    magnitudeB = Math.sqrt(magnitudeB);
 
-        double[] javaVector = {0.9, 0.8, 0.7};
+    return dotProduct / (magnitudeA * magnitudeB);
+  }
 
-        double[] pythonVector = {0.85, 0.75, 0.72};
+  public static void main(String[] args) {
 
-        double similarity =
-                cosineSimilarity(javaVector, pythonVector);
+    double[] javaVector = {0.9, 0.8, 0.7};
 
-        System.out.println(similarity);
-    }
+    double[] pythonVector = {0.85, 0.75, 0.72};
+
+    double similarity = cosineSimilarity(javaVector, pythonVector);
+
+    System.out.println(similarity);
+  }
 }
-

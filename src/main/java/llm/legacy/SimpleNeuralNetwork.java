@@ -2,64 +2,42 @@ package llm.legacy;
 
 public class SimpleNeuralNetwork {
 
-    public static double relu(double x) {
-        return Math.max(0, x);
+  public static double relu(double x) {
+    return Math.max(0, x);
+  }
+
+  public static double neuron(double[] inputs, double[] weights, double bias) {
+
+    double sum = bias;
+
+    for (int i = 0; i < inputs.length; i++) {
+      sum += inputs[i] * weights[i];
     }
 
-    public static double neuron(
-            double[] inputs,
-            double[] weights,
-            double bias) {
+    return relu(sum);
+  }
 
-        double sum = bias;
+  public static void main(String[] args) {
 
-        for (int i = 0; i < inputs.length; i++) {
-            sum += inputs[i] * weights[i];
-        }
+    double[] inputs = {2, 3, 5};
 
-        return relu(sum);
-    }
+    // Neuron 1
+    double[] weights1 = {0.5, 0.2, 0.8};
 
-    public static void main(String[] args) {
+    // Neuron 2
+    double[] weights2 = {0.1, 0.7, 0.3};
 
-        double[] inputs = {
-                2,
-                3,
-                5
-        };
+    // Neuron 3
+    double[] weights3 = {0.9, 0.4, 0.2};
 
-        // Neuron 1
-        double[] weights1 = {
-                0.5,
-                0.2,
-                0.8
-        };
+    double output1 = neuron(inputs, weights1, 0);
 
-        // Neuron 2
-        double[] weights2 = {
-                0.1,
-                0.7,
-                0.3
-        };
+    double output2 = neuron(inputs, weights2, 0);
 
-        // Neuron 3
-        double[] weights3 = {
-                0.9,
-                0.4,
-                0.2
-        };
+    double output3 = neuron(inputs, weights3, 0);
 
-        double output1 =
-                neuron(inputs, weights1, 0);
-
-        double output2 =
-                neuron(inputs, weights2, 0);
-
-        double output3 =
-                neuron(inputs, weights3, 0);
-
-        System.out.println("Neuron 1 = " + output1);
-        System.out.println("Neuron 2 = " + output2);
-        System.out.println("Neuron 3 = " + output3);
-    }
+    System.out.println("Neuron 1 = " + output1);
+    System.out.println("Neuron 2 = " + output2);
+    System.out.println("Neuron 3 = " + output3);
+  }
 }
